@@ -66,7 +66,7 @@
         <div class="name"></div><div class="soon">картка зʼявиться згодом</div>`;
       el.querySelector(".name").textContent = s.name;
     }
-    el.addEventListener("click", () => go(i));
+    el.addEventListener("click", () => (i === active && s.card ? openLB(i) : go(i)));
     track.appendChild(el);
 
     const d = document.createElement("button");
@@ -163,6 +163,56 @@
   const start = fromHash >= 0 ? fromHash : withCard.length ? withCard[0] : 0;
   setActive(start);
   requestAnimationFrame(() => { const el = slides[start]; track.scrollLeft = el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2; });
+
+  /* ---------- картка на весь екран ---------- */
+  const lb = $("lb"), lbImg = $("lb-img");
+  let lbIdx = -1;
+  const withCards = () => C.spirits.map((s, k) => (s.card ? k : -1)).filter((k) => k >= 0);
+  function showLB(i) {
+    lbIdx = i;
+    const s = C.spirits[i];
+    lb.classList.remove("is-zoom");
+    lbImg.src = `assets/cards/full/${s.card}.webp`;
+    lbImg.alt = `Картка духа ${s.name}`;
+  }
+  function openLB(i) {
+    if (!C.spirits[i].card) return;
+    showLB(i);
+    lb.hidden = false; document.body.classList.add("lb-open");
+    history.pushState({ lb: 1 }, "");
+    $("lb-close").focus({ preventScroll: true });
+  }
+  function closeLB(fromHistory) {
+    if (lb.hidden) return;
+    lb.hidden = true; document.body.classList.remove("lb-open");
+    if (lbIdx >= 0 && lbIdx !== active) go(lbIdx);
+    if (!fromHistory && history.state && history.state.lb) history.back();
+  }
+  function stepLB(d) {
+    const list = withCards(); if (!list.length) return;
+    const p = list.indexOf(lbIdx);
+    showLB(list[(p + d + list.length) % list.length]);
+  }
+  $("lb-close").addEventListener("click", () => closeLB());
+  $("lb-prev").addEventListener("click", () => stepLB(-1));
+  $("lb-next").addEventListener("click", () => stepLB(1));
+  lbImg.addEventListener("click", (e) => { e.stopPropagation(); lb.classList.toggle("is-zoom"); });
+  $("lb-stage").addEventListener("click", (e) => { if (e.target === e.currentTarget) closeLB(); });
+  addEventListener("popstate", () => closeLB(true));
+  addEventListener("keydown", (e) => {
+    if (lb.hidden) return;
+    if (e.key === "Escape") closeLB();
+    if (e.key === "ArrowLeft") stepLB(-1);
+    if (e.key === "ArrowRight") stepLB(1);
+  });
+  // свайп вліво/вправо — наступна/попередня картка (коли не збільшено)
+  let tx = null, ty = 0;
+  lb.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; } else tx = null; }, { passive: true });
+  lb.addEventListener("touchend", (e) => {
+    if (tx == null || lb.classList.contains("is-zoom")) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; tx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) stepLB(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   /* ---------- статистика з Google Таблиці (CSV) ---------- */
   function parseCSV(text) {

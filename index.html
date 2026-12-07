@@ -49,6 +49,7 @@
       <button class="nav nav--next" id="next" aria-label="Наступний дух">›</button>
     </div>
     <div class="dots" id="dots"></div>
+    <p class="hint">натисніть на картку, щоб прочитати</p>
 
     <div class="spirit-info" id="info" aria-live="polite">
       <div class="spirit-info__group" id="info-group"></div>
@@ -101,6 +102,14 @@
     <a class="btn btn--big" id="btn-final" target="_blank" rel="noopener">Доєднатись</a>
     <p class="kicker kicker--dim">збір для 445 ОБр БпС</p>
   </footer>
+
+  <!-- ============ КАРТКА НА ВЕСЬ ЕКРАН ============ -->
+  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Картка духа" hidden>
+    <button class="lb__close" id="lb-close" aria-label="Закрити">×</button>
+    <button class="lb__nav lb__nav--prev" id="lb-prev" aria-label="Попередня картка">‹</button>
+    <div class="lb__stage" id="lb-stage"><img class="lb__img" id="lb-img" alt=""></div>
+    <button class="lb__nav lb__nav--next" id="lb-next" aria-label="Наступна картка">›</button>
+  </div>
 
   <!-- ============ ПАНЕЛЬ ДЛЯ ТЕЛЕФОНА ============ -->
   <nav class="dock" id="dock" aria-label="Швидкі дії">
