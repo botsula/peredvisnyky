@@ -345,8 +345,24 @@
   const io = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting) || statsShown) return;
     statsShown = true; io.disconnect();
-    Promise.all([statsP, teamsP]).then(([map]) => { showStats(map); fillRank(); })
-      .catch((e) => { dbg("збір: " + e); $("st-updated").textContent = "статистика тимчасово недоступна"; fillRank(); });
+    // Якщо аркуш «Збір» недоступний або неповний — рахуємо загальні цифри з аркуша «Команди».
+    Promise.all([statsP.catch((e) => { dbg("збір: " + e); return {}; }), teamsP]).then(([map]) => {
+      const t = Object.values(team);
+      const derived = {};
+      if (t.length) {
+        derived["зібрано"] = String(t.reduce((a, x) => a + (x.raised || 0), 0));
+        derived["команд"] = String(t.length);
+        const ppl = t.filter((x) => x.people != null);
+        if (ppl.length) derived["учасників"] = String(ppl.reduce((a, x) => a + x.people, 0));
+      }
+      if (C.totalGoal) derived["ціль"] = String(C.totalGoal);
+      const merged = { ...derived };
+      Object.entries(map).forEach(([k, v]) => { if (v !== "") merged[k] = v; });
+      dbg("загальні цифри: " + JSON.stringify(merged));
+      if (!Object.keys(merged).length) $("st-updated").textContent = "статистика тимчасово недоступна";
+      else showStats(merged);
+      fillRank();
+    });
   }, { threshold: 0.2 });
   io.observe($("stats"));
 

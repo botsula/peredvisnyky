@@ -33,6 +33,8 @@ window.SITE_CONFIG = {
   // Відсоток = зібрано / ціль. Якщо ціль порожня — береться teamGoalDefault.
   teamsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI0v9cIshO63N_9sv_JWgSuUbLFtxQpJnlPlXPIFNyMAqNStxlkyxLvg6lNPwZ-3uOJDphe9QqNfSc/pub?gid=76471224&single=true&output=csv",
   teamGoalDefault: 40000,
+  // Загальна ціль збору — на випадок, якщо аркуш «Збір» не прочитався (тоді суми рахуються з «Команд»).
+  totalGoal: 1000000,
 
   /* --- Відеозвернення ------------------------------------------------ */
   // Файл у assets/video/ АБО посилання на YouTube (тоді вставиться плеєр YouTube).
