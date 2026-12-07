@@ -97,6 +97,9 @@
     root.style.setProperty("--acc-core", CORE[color] || "#ffffff");
     $("info-group").textContent = /і$/.test(s.group) ? s.group + " духи" : s.group;
     $("info-team").textContent = "Команда " + s.gen;
+    const info = $("info");
+    if (info.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches)
+      info.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "ease-out" });
     $("btn-join").href = formLink(C.joinTeamFormUrl, C.joinTeamFieldEntry, s.name);
     $("btn-new").href = formLink(C.newTeamFormUrl, C.newTeamFieldEntry, s.name);
     renderTeamState();
@@ -123,12 +126,19 @@
       box.innerHTML = `<div class="team-state__none">Команди ще нема. Стань першим!</div>`;
     }
   }
+  // Під час плавної прокрутки кнопками/крапками не перемикаємо духа на проміжні картки.
+  let lock = false, lockTimer;
+  function unlock() { lock = false; clearTimeout(lockTimer); }
   function go(i) {
     i = (i + slides.length) % slides.length;
     const el = slides[i];
+    lock = true; clearTimeout(lockTimer);
+    lockTimer = setTimeout(unlock, 900);
     track.scrollTo({ left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
     setActive(i);
   }
+  track.addEventListener("scrollend", unlock);
+  ["pointerdown", "touchstart", "wheel"].forEach((ev) => track.addEventListener(ev, unlock, { passive: true }));
   function nearest() {
     const mid = track.scrollLeft + track.clientWidth / 2;
     let best = 0, bd = Infinity;
@@ -136,7 +146,10 @@
     return best;
   }
   let raf;
-  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(nearest())); }, { passive: true });
+  track.addEventListener("scroll", () => {
+    if (lock) return;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setActive(nearest()));
+  }, { passive: true });
   $("prev").addEventListener("click", () => go(active - 1));
   $("next").addEventListener("click", () => go(active + 1));
   track.addEventListener("keydown", (e) => {
