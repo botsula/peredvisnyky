@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Передвісники — збір для 445 ОБр БпС</title>
+  <meta name="claude:search" content="Темна односторінкова візитівка збору: камʼяна рамка зі знаком питання «тут може бути твоє фото», відеозвернення, лічильник зібраних коштів, рейтинг духів-команд за відсотком збору і карусель карток з кнопками доєднатись або відкрити свою команду.">
+  <meta name="description" content="Збір для 445 ОБр БпС. Оберіть духа, доєднайтесь до команди або відкрийте свою.">
+  <meta property="og:title" content="Передвісники — збір для 445 ОБр БпС">
+  <meta property="og:description" content="Оберіть духа, доєднайтесь до команди або відкрийте свою.">
+  <meta property="og:image" content="assets/og.jpg">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" href="assets/emblems/vidohon.webp">
+  <link rel="preload" href="assets/fonts/PlayfairDisplay-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/fonts/Montserrat-Medium.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <canvas id="dust" aria-hidden="true"></canvas>
+
+  <!-- ============ ГОЛОВНИЙ ЕКРАН ============ -->
+  <header class="hero" id="top">
+    <h1 class="title">Передвісники</h1>
+    <p class="kicker"><span class="rule"></span>збір для 445 ОБр БпС<span class="rule"></span></p>
+
+    <a class="stone" id="stone" target="_blank" rel="noopener" aria-label="Відкрити свою команду">
+      <span class="stone__win">
+        <span class="stone__q" aria-hidden="true">?</span>
+        <span class="stone__txt">тут може бути<br>твоє фото</span>
+      </span>
+      <img class="stone__frame" src="assets/frame.webp" alt="" aria-hidden="true">
+    </a>
+
+    <p class="lead">Дванадцять духів-охоронців. Кожен збирає свою команду.<br class="br-wide">
+      Оберіть свого, доєднайтесь або відкрийте нову команду.</p>
+    <a class="btn btn--ghost" href="#spirits">Обрати духа</a>
+  </header>
+
+  <!-- ============ ДУХИ ============ -->
+  <section class="spirits" id="spirits" aria-labelledby="spirits-h">
+    <h2 class="kicker kicker--accent" id="spirits-h"><span class="rule"></span>оберіть духа<span class="rule"></span></h2>
+
+    <div class="chips" id="chips" role="tablist" aria-label="Групи духів"></div>
+
+    <div class="carousel">
+      <button class="nav nav--prev" id="prev" aria-label="Попередній дух">‹</button>
+      <div class="track" id="track" tabindex="0" aria-roledescription="карусель"></div>
+      <button class="nav nav--next" id="next" aria-label="Наступний дух">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+    <div class="spirit-info" id="info" aria-live="polite">
+      <div class="spirit-info__group" id="info-group"></div>
+      <div class="spirit-info__team" id="info-team"></div>
+      <div class="team-state" id="team-state"></div>
+      <div class="spirit-info__btns">
+        <a class="btn" id="btn-join" target="_blank" rel="noopener">Доєднатись</a>
+        <a class="btn" id="btn-new" target="_blank" rel="noopener">Відкрити свою команду</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ СТАТИСТИКА ============ -->
+  <section class="stats" id="stats" aria-labelledby="stats-h">
+    <h2 class="kicker kicker--accent" id="stats-h"><span class="rule"></span>стан збору<span class="rule"></span></h2>
+
+    <div class="raised">
+      <div class="neon-num" id="st-raised">—</div>
+      <div class="raised__cur">гривень зібрано</div>
+    </div>
+
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="st-bar">
+      <div class="bar__fill"></div>
+    </div>
+    <div class="bar__legend"><span id="st-pct">0%</span><span>ціль <b id="st-goal">—</b> ₴</span></div>
+
+    <div class="tiles">
+      <div class="tile"><div class="tile__num" id="st-teams">—</div><div class="tile__lbl">команд</div></div>
+      <div class="tile"><div class="tile__num" id="st-people">—</div><div class="tile__lbl">учасників</div></div>
+      <div class="tile"><div class="tile__num" id="st-donations">—</div><div class="tile__lbl">донатів</div></div>
+    </div>
+
+    <h3 class="sub-h">команди</h3>
+    <ol class="rank" id="rank" aria-label="Стан збору по командах"></ol>
+    <p class="updated" id="st-updated"></p>
+  </section>
+
+  <!-- ============ НА ЩО ЗБІР ============ -->
+  <section class="goal" id="goal" aria-labelledby="goal-h">
+    <h2 class="kicker kicker--accent" id="goal-h"><span class="rule"></span>на що збір<span class="rule"></span></h2>
+    <ul class="goal__list" id="goal-list"></ul>
+    <div class="video__box" id="video-box"></div>
+  </section>
+
+  <!-- ============ ДОЄДНАТИСЬ ============ -->
+  <footer class="final" id="final">
+    <img class="final__art" src="assets/donations.webp" alt="Картки духів Грифон, Каган, Лісовик і Чугайстер у сяйві, над ними донати" loading="lazy">
+    <h2 class="title title--sm">Стань передвісником</h2>
+    <p class="wish">Ефективної роботи наших воїнів<br>та смерті р*сні!</p>
+    <a class="btn btn--big" id="btn-final" target="_blank" rel="noopener">Доєднатись</a>
+    <p class="kicker kicker--dim">збір для 445 ОБр БпС</p>
+  </footer>
+
+  <!-- ============ ПАНЕЛЬ ДЛЯ ТЕЛЕФОНА ============ -->
+  <nav class="dock" id="dock" aria-label="Швидкі дії">
+    <a href="#spirits">Духи</a>
+    <a href="#stats">Збір</a>
+    <a class="dock__cta" id="dock-join" target="_blank" rel="noopener">Доєднатись</a>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>

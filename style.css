@@ -1,0 +1,248 @@
+@font-face { font-family: "Playfair"; src: url("assets/fonts/PlayfairDisplay-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Playfair"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf") format("truetype"); font-style: italic; font-display: swap; }
+@font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+
+:root {
+  --bg: #050505;
+  --text: #eaf0f0;
+  --dim: #9aa3a3;
+  --acc: #2adce0;          /* міняється під групу активного духа */
+  --acc-core: #e1fcff;
+  --card-w: min(300px, 68vw);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 500 16px/1.55 "Montserrat", system-ui, sans-serif;
+  overflow-x: hidden;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 30%, #161a1a 0%, #070808 60%, #030303 100%);
+  background-attachment: fixed;
+}
+#dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+header, section, footer { position: relative; z-index: 1; }
+
+/* ---------- типографіка ---------- */
+.title {
+  font: 600 clamp(38px, 9vw, 76px)/1 "Playfair", Georgia, serif;
+  text-transform: uppercase; letter-spacing: .08em; margin: 0;
+  color: #f4f6f6;
+  text-shadow: 0 0 18px rgba(255,255,255,.25), 0 0 2px rgba(255,255,255,.6);
+}
+.title--sm { font-size: clamp(28px, 6vw, 46px); }
+.kicker {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font: 500 13px/1 "Montserrat", sans-serif; letter-spacing: .32em; text-transform: uppercase;
+  color: #cfd6d6; margin: 18px 0 0;
+}
+.kicker--accent { color: var(--acc); text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 55%, transparent); font-size: 15px; margin: 0 0 36px; transition: color .5s; }
+.kicker--dim { color: var(--dim); }
+.rule { position: relative; display: inline-block; width: clamp(40px, 14vw, 140px); height: 1px; background: currentColor; opacity: .8; }
+.rule::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
+.rule:first-child::after { right: -2px; }
+.rule:last-child::after { left: -2px; }
+
+/* ---------- кнопки ---------- */
+.btn {
+  display: inline-block; text-decoration: none; cursor: pointer;
+  font: 500 14px/1 "Montserrat", sans-serif; letter-spacing: .2em; text-transform: uppercase;
+  color: #050505; background: var(--acc-core);
+  padding: 17px 28px; border-radius: 3px; border: 1px solid var(--acc);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent), 0 0 26px color-mix(in srgb, var(--acc) 55%, transparent);
+  transition: transform .15s, box-shadow .3s, background .5s, border-color .5s;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--acc), 0 0 40px color-mix(in srgb, var(--acc) 80%, transparent); }
+.btn--ghost { background: transparent; color: var(--acc); box-shadow: inset 0 0 18px color-mix(in srgb, var(--acc) 18%, transparent); }
+.btn--ghost:hover { background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.btn--big { font-size: 18px; padding: 22px 60px; margin: 30px 0 34px; }
+
+/* ---------- головний екран ---------- */
+.hero { text-align: center; padding: 64px 20px 40px; }
+.stone { position: relative; width: min(440px, 86vw); aspect-ratio: 1984 / 2166; margin: 26px auto 10px; }
+.stone__frame { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 20px 40px rgba(0,0,0,.8)); }
+.stone { display: block; text-decoration: none; color: inherit; }
+.stone__win { position: absolute; left: 29%; top: 17.5%; width: 41%; height: 56%; border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%;
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, color-mix(in srgb, var(--acc) 22%, #121616), #070909 75%); transition: background .6s; }
+.stone__q { font: 600 clamp(70px, 24vw, 150px)/1 "Playfair", Georgia, serif; color: transparent; -webkit-text-stroke: 1.6px var(--acc-core);
+  filter: drop-shadow(0 0 4px var(--acc)) drop-shadow(0 0 18px color-mix(in srgb, var(--acc) 70%, transparent));
+  animation: breathe 4s ease-in-out infinite; }
+.stone__txt { font: 500 clamp(9px, 2.5vw, 13px)/1.6 "Montserrat", sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); text-shadow: 0 0 10px color-mix(in srgb, var(--acc) 50%, transparent); text-align: center; padding: 0 4%; }
+.stone__frame { pointer-events: none; }
+.stone:hover .stone__q { animation-duration: 1.4s; }
+@keyframes breathe { 50% { opacity: .72; } }
+.lead { max-width: 520px; margin: 8px auto 28px; color: #c8d0d0; font-size: 16px; }
+
+/* ---------- статистика ---------- */
+.stats, .goal, .spirits { text-align: center; padding: 70px 20px; }
+.raised { margin-bottom: 26px; }
+.neon-num {
+  font: 600 clamp(56px, 15vw, 120px)/1 "Playfair", Georgia, serif; letter-spacing: .02em;
+  color: transparent; -webkit-text-stroke: 1.6px var(--acc-core);
+  filter: drop-shadow(0 0 3px var(--acc)) drop-shadow(0 0 14px color-mix(in srgb, var(--acc) 70%, transparent));
+  font-variant-numeric: lining-nums;
+}
+.raised__cur { margin-top: 10px; color: var(--dim); letter-spacing: .3em; text-transform: uppercase; font-size: 13px; }
+.bar { width: min(560px, 100%); height: 6px; margin: 0 auto; background: #1a1f1f; border-radius: 6px; overflow: hidden; }
+.bar__fill { height: 100%; width: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--acc) 60%, #000), var(--acc), var(--acc-core));
+  box-shadow: 0 0 16px var(--acc); border-radius: 6px; transition: width 1.6s cubic-bezier(.2,.8,.2,1); }
+.bar__legend { width: min(560px, 100%); margin: 10px auto 0; display: flex; justify-content: space-between; color: var(--dim); font-size: 13px; letter-spacing: .1em; }
+.bar__legend b { color: var(--text); font-weight: 500; }
+.tiles { display: flex; justify-content: center; gap: clamp(8px, 3vw, 30px); margin-top: 46px; }
+.tile { flex: 1 1 0; max-width: 170px; min-width: 0; padding: 20px 18px 16px; border: 1px solid #1f2626; border-radius: 4px;
+  background: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0)); }
+.tile__num { font: 600 40px/1 "Playfair", serif; color: var(--text); }
+.tile__lbl { margin-top: 8px; color: var(--dim); font-size: 12px; letter-spacing: .26em; text-transform: uppercase; }
+.updated { color: #5f6868; font-size: 12px; letter-spacing: .1em; margin-top: 26px; min-height: 1em; }
+
+/* ---------- на що збір ---------- */
+.goal__list { list-style: none; margin: 0 auto; padding: 0; max-width: 620px; }
+.goal__list li { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 6px 0;
+  font-size: clamp(18px, 4.2vw, 26px); letter-spacing: .16em; text-transform: uppercase; }
+.goal__list li + li::before { content: ""; }
+.goal__sep { width: 200px; height: 30px; margin: 0 auto; position: relative; }
+.goal__sep::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: color-mix(in srgb, var(--acc) 45%, transparent); }
+.goal__sep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; margin: -3.5px; background: var(--acc); transform: rotate(45deg); box-shadow: 0 0 0 5px var(--bg); }
+.goal__num { font-size: 1.9em; line-height: 1; letter-spacing: 0; font-family: "Playfair", serif; color: transparent; -webkit-text-stroke: 1.2px var(--acc-core);
+  filter: drop-shadow(0 0 3px var(--acc)) drop-shadow(0 0 10px color-mix(in srgb, var(--acc) 60%, transparent)); }
+
+/* ---------- карусель ---------- */
+.chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: -10px 0 26px; }
+.chip { font: 500 12px/1 "Montserrat", sans-serif; letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
+  padding: 10px 14px; border-radius: 30px; border: 1px solid #263030; background: transparent; color: var(--dim); transition: all .3s; }
+.chip[aria-selected="true"] { color: var(--c); border-color: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 40%, transparent); }
+
+.carousel { position: relative; max-width: 1100px; margin: 0 auto; }
+.track {
+  display: flex; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 30px calc(50% - var(--card-w) / 2) 30px; outline: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.track::-webkit-scrollbar { display: none; }
+.slide {
+  --c: #fff;
+  flex: 0 0 var(--card-w); aspect-ratio: 1060 / 1484; scroll-snap-align: center; position: relative;
+  border-radius: 12px; overflow: hidden; cursor: pointer;
+  transform: scale(.84); opacity: .45; filter: saturate(.6);
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s, filter .45s, box-shadow .45s;
+}
+.slide.is-active { transform: scale(1); opacity: 1; filter: none;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 40px color-mix(in srgb, var(--c) 45%, transparent), 0 30px 60px rgba(0,0,0,.7); }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* картка, якої ще немає: сорочка + емблема */
+.slide--soon .back { filter: brightness(.55); }
+.slide--soon .emblem { position: absolute; left: 50%; top: 42%; width: 46%; height: auto; transform: translate(-50%, -50%);
+  border-radius: 50%; box-shadow: 0 0 0 6px rgba(0,0,0,.55), 0 0 40px color-mix(in srgb, var(--c) 55%, transparent); }
+.slide--soon .name { position: absolute; left: 0; right: 0; top: 66%; font: 600 clamp(22px, 6vw, 30px)/1.1 "Playfair", serif;
+  text-transform: uppercase; letter-spacing: .06em; color: #f4f6f6; text-shadow: 0 0 14px color-mix(in srgb, var(--c) 70%, transparent), 0 2px 6px #000; }
+.slide--soon .soon { position: absolute; left: 0; right: 0; top: 76%; font: italic 15px/1.2 "Playfair", serif; color: #c9cfcf; text-shadow: 0 1px 4px #000; }
+
+.nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 48px; height: 48px; border-radius: 50%;
+  border: 1px solid #2c3535; background: rgba(5,5,5,.7); color: var(--text); font: 28px/1 "Playfair", serif; cursor: pointer;
+  display: grid; place-items: center; padding-bottom: 4px; transition: border-color .3s, color .3s; }
+.nav:hover { border-color: var(--acc); color: var(--acc); }
+.nav--prev { left: max(8px, calc(50% - var(--card-w) / 2 - 90px)); }
+.nav--next { right: max(8px, calc(50% - var(--card-w) / 2 - 90px)); }
+@media (max-width: 560px) { .nav { display: none; } }
+
+.dots { display: flex; justify-content: center; gap: 8px; margin-top: 4px; }
+.dot { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 50%; background: #2a3232; cursor: pointer; transition: all .3s; }
+.dot.is-active { background: var(--acc); box-shadow: 0 0 10px var(--acc); transform: scale(1.3); }
+
+.spirit-info { margin-top: 26px; }
+.spirit-info__group { color: var(--acc); font-size: 12px; letter-spacing: .32em; text-transform: uppercase; transition: color .5s; }
+.spirit-info__team { font: 600 clamp(26px, 6vw, 38px)/1.2 "Playfair", serif; text-transform: uppercase; letter-spacing: .06em; margin: 8px 0 24px; }
+.spirit-info__btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+@media (max-width: 560px) { .spirit-info__btns .btn { width: 100%; max-width: 340px; } }
+
+/* ---------- фінал ---------- */
+.final { position: relative; text-align: center; padding: 70px 20px 70px;
+  background: radial-gradient(ellipse 60% 60% at 50% 60%, color-mix(in srgb, var(--acc) 10%, transparent), transparent 70%); }
+.final::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(900px, 90%); height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--acc) 80%, transparent) 30%, var(--acc-core) 50%, color-mix(in srgb, var(--acc) 80%, transparent) 70%, transparent);
+  box-shadow: 0 0 12px var(--acc); }
+.final::after { content: ""; position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg);
+  background: var(--acc-core); box-shadow: 0 0 0 6px var(--bg), 0 0 14px var(--acc); }
+.final__art { display: block; width: min(410px, 50%); height: auto; margin: -10px auto 10px;
+  filter: drop-shadow(0 20px 40px rgba(0,0,0,.6)); }
+.final .wish { font: 500 clamp(13px, 3.2vw, 16px)/1.9 "Montserrat", sans-serif; letter-spacing: .26em; text-transform: uppercase; color: #d8dfdf; margin: 18px 0 0; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+@media (max-width: 560px) {
+  .kicker { font-size: 11px; letter-spacing: .22em; gap: 10px; }
+  .kicker--accent { font-size: 13px; }
+  .rule { width: 34px; }
+  :root { --card-w: 62vw; }
+  .track { gap: 10px; -webkit-mask-image: none; mask-image: none; }
+  .tile { padding: 16px 6px 12px; }
+  .tile__num { font-size: 30px; }
+  .tile__lbl { font-size: 10px; letter-spacing: .16em; }
+  .goal__list li { gap: 14px; letter-spacing: .1em; }
+}
+
+/* ---------- відео ---------- */
+.video { text-align: center; padding: 60px 20px; }
+.video__box { width: min(760px, 100%); margin: 56px auto 0; aspect-ratio: 848 / 464; border-radius: 10px; overflow: hidden;
+  border: 1px solid #1f2626; box-shadow: 0 30px 60px rgba(0,0,0,.6); background: #000; }
+.video__box video, .video__box iframe { width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+
+/* ---------- рейтинг духів ---------- */
+.sub-h { font: 500 13px/1 "Montserrat", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: var(--dim); margin: 56px 0 18px; }
+.rank { list-style: none; padding: 0; margin: 0 auto; max-width: 620px; text-align: left; }
+.rank li { --c: #fff; display: grid; grid-template-columns: 22px 44px minmax(0, 1fr) auto; align-items: center; gap: 4px 12px;
+  padding: 10px 6px; border-bottom: 1px solid #161c1c; cursor: pointer; border-radius: 4px; transition: background .2s; }
+.rank li:hover { background: rgba(255,255,255,.03); }
+.rank__n { color: #5f6868; font-size: 13px; text-align: right; }
+.rank__em { width: 44px; height: 44px; border-radius: 50%; grid-row: span 2; box-shadow: 0 0 12px color-mix(in srgb, var(--c) 35%, transparent); }
+.rank__n { grid-row: span 2; }
+.rank__name { font: 600 18px/1.1 "Playfair", serif; letter-spacing: .03em; }
+.rank__pct { font: 600 20px/1 "Playfair", serif; color: var(--c); text-shadow: 0 0 12px color-mix(in srgb, var(--c) 50%, transparent); text-align: right; }
+.rank__bar { grid-column: 3 / 4; height: 4px; background: #1a1f1f; border-radius: 4px; overflow: hidden; }
+.rank__bar i { display: block; height: 100%; width: 0; background: var(--c); box-shadow: 0 0 10px var(--c); border-radius: 4px; transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+.rank__sum { font-size: 12px; color: var(--dim); text-align: right; white-space: nowrap; }
+.rank li.is-empty { opacity: .45; }
+.rank li.is-empty .rank__pct { color: var(--dim); text-shadow: none; font: 500 11px/1.2 "Montserrat", sans-serif; letter-spacing: .08em; }
+
+/* ---------- стан команди під карткою ---------- */
+.team-state { max-width: 380px; margin: 0 auto 22px; min-height: 52px; }
+.team-state .bar { height: 5px; margin-bottom: 8px; }
+.team-state__row { display: flex; justify-content: space-between; font-size: 13px; color: var(--dim); }
+.team-state__row b { color: var(--text); font-weight: 500; }
+.team-state__none { color: var(--dim); font: italic 17px/1.4 "Playfair", serif; padding-top: 12px; }
+.spirit-info__btns .btn[hidden] { display: none; }
+
+/* ---------- фінал ---------- */
+
+
+/* ---------- панель для телефона ---------- */
+.dock { display: none; }
+@media (max-width: 760px) {
+  .dock { display: flex; position: fixed; z-index: 10; left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom));
+    gap: 6px; padding: 6px; border-radius: 14px; background: rgba(8,10,10,.88); border: 1px solid #222a2a;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: translateY(140%); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+  .dock.is-on { transform: none; }
+  .dock a { flex: 1; display: grid; place-items: center; min-height: 46px; border-radius: 10px; text-decoration: none;
+    color: var(--text); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+  .dock .dock__cta { flex: 1.6; background: var(--acc-core); color: #050505; box-shadow: 0 0 18px color-mix(in srgb, var(--acc) 55%, transparent); }
+  .final { padding-bottom: 130px !important; }
+}
+@media (max-width: 560px) {
+  .hero { padding: 40px 16px 30px; }
+  .stats, .goal, .spirits, .video { padding: 44px 16px; }
+  .final { padding: 50px 16px 50px; }
+  .final__art { width: 55%; margin: -6px auto 6px; }
+  .br-wide { display: none; }
+  .dot { width: 7px; height: 7px; box-shadow: 0 0 0 8px transparent; margin: 0 2px; }
+  .dots { gap: 6px; padding: 10px 0; }
+  .rank li { grid-template-columns: 18px 38px minmax(0, 1fr) auto; gap: 3px 10px; padding: 9px 2px; }
+  .rank__em { width: 38px; height: 38px; }
+  .rank__name { font-size: 16px; }
+  .rank__pct { font-size: 18px; }
+  .rank__sum { font-size: 11px; }
+  .sub-h { margin-top: 40px; }
+  .btn--big { padding: 20px 0; width: 100%; max-width: 340px; }
+}
