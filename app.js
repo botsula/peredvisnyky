@@ -284,14 +284,26 @@
     .catch((e) => { dbg("спроба 2: " + e); throw e; })
     .then(parseCSV);
 
-  const statsP = getCSV(C.statsCsvUrl).then((rows) => {
+  // Завантажуємо обидва аркуші й самі визначаємо, де «Збір», а де «Команди» (за заголовком «дух»),
+  // тож переплутані посилання в config.js нічого не зламають.
+  const clean = (rows) => { if (rows && rows[0] && rows[0][0]) rows[0][0] = rows[0][0].replace(/^\ufeff/, ""); return rows; };
+  const isTeams = (rows) => !!(rows && rows.length && rows[0].some((h) => /^\s*(дух|команда|name)/i.test(h)));
+  const sheetsP = Promise.all([C.statsCsvUrl, C.teamsCsvUrl].map((u) => (u ? getCSV(u).then(clean).catch(() => null) : Promise.resolve(null))))
+    .then((list) => {
+      const out = { stats: null, teams: null };
+      list.forEach((rows) => { if (!rows) return; if (isTeams(rows)) out.teams = out.teams || rows; else out.stats = out.stats || rows; });
+      dbg("визначено: збір — " + (out.stats ? "є" : "нема") + ", команди — " + (out.teams ? "є" : "нема"));
+      return out;
+    });
+  const statsP = sheetsP.then(({ stats: rows }) => {
+    if (!rows) throw new Error("не вдалося прочитати аркуш «Збір»");
     const map = {};
     rows.forEach((r) => { if (r.length >= 2) map[r[0].trim().toLowerCase()] = r[1].trim(); });
     dbg("збір, прочитано: " + JSON.stringify(map));
     return map;
   });
-  const teamsP = (C.teamsCsvUrl ? getCSV(C.teamsCsvUrl) : Promise.resolve([])).then((rows) => {
-    if (!rows.length) return;
+  const teamsP = sheetsP.then(({ teams: rows }) => {
+    if (!rows || !rows.length) return;
     const head = rows[0].map((h) => h.trim().toLowerCase());
     const col = (...names) => head.findIndex((h) => names.some((n) => h.startsWith(n)));
     const iN = col("дух", "команда", "name"), iR = col("зібрано", "raised"), iG = col("ціль", "мета", "goal"),
