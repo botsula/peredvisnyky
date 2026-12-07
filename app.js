@@ -179,7 +179,12 @@
     return rows;
   }
   function pctTxt(p) { return p == null ? "—" : (p < 10 && p > 0 ? p.toFixed(1) : Math.round(p)) + "%"; }
-  const num = (v) => { const n = parseFloat(String(v || "").replace(/[\s ₴грн]/g, "").replace(",", ".")); return isFinite(n) ? n : null; };
+  // «184350», «184 350», «184,350», «184350,50», «184 350 ₴» → число
+  const num = (v) => {
+    let t = String(v == null ? "" : v).replace(/[\s\u00a0\u202f₴]|грн/g, "");
+    t = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(t) ? t.replace(/,/g, "") : t.replace(",", ".");
+    const n = parseFloat(t); return isFinite(n) ? n : null;
+  };
   const fmt = (n) => (n == null ? "—" : Math.round(n).toLocaleString("uk-UA"));
   const ALIASES = {
     raised: ["зібрано", "raised"], goal: ["ціль", "мета", "goal"], teams: ["команд", "команди", "teams"],
