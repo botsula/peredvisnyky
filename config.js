@@ -24,14 +24,14 @@ window.SITE_CONFIG = {
   // Вставте сюди те посилання (закінчується на output=csv).
   // Заготовка таблиці й скрипт для банок monobank — у папці google-sheets/ (див. README там).
   // Аркуш «Збір»: дві колонки «показник» і «значення», рядки як у data/stats-sample.csv.
-  statsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI0v9cIshO63N_9sv_JWgSuUbLFtxQpJnlPlXPIFNyMAqNStxlkyxLvg6lNPwZ-3uOJDphe9QqNfSc/pub?gid=76471224&single=true&output=csv",
+  statsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI0v9cIshO63N_9sv_JWgSuUbLFtxQpJnlPlXPIFNyMAqNStxlkyxLvg6lNPwZ-3uOJDphe9QqNfSc/pub?gid=1398734995&single=true&output=csv",
 
   // Другий аркуш тієї ж таблиці — по духах (теж «Опублікувати в інтернеті» → цей аркуш → CSV).
   // Колонки: дух, зібрано, ціль, учасників (див. data/teams-sample.csv).
   // Рядок є і «зібрано» заповнене → у духа є команда: під карткою стан збору й кнопка «Доєднатись».
   // Рядка немає → команди ще нема: під карткою кнопка «Відкрити свою команду».
   // Відсоток = зібрано / ціль. Якщо ціль порожня — береться teamGoalDefault.
-  teamsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI0v9cIshO63N_9sv_JWgSuUbLFtxQpJnlPlXPIFNyMAqNStxlkyxLvg6lNPwZ-3uOJDphe9QqNfSc/pub?gid=1398734995&single=true&output=csv",
+  teamsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTI0v9cIshO63N_9sv_JWgSuUbLFtxQpJnlPlXPIFNyMAqNStxlkyxLvg6lNPwZ-3uOJDphe9QqNfSc/pub?gid=76471224&single=true&output=csv",
   teamGoalDefault: 40000,
 
   /* --- Відеозвернення ------------------------------------------------ */
