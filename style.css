@@ -271,3 +271,4 @@ header, section, footer { position: relative; z-index: 1; }
 @media (max-width: 760px) { .lb__nav { top: auto; bottom: max(14px, env(safe-area-inset-bottom)); transform: none; } .lb__stage { padding-bottom: 76px; } }
 body.lb-open { overflow: hidden; }
 .hint { margin: 6px 0 0; color: #5f6868; font-size: 12px; letter-spacing: .14em; }
+.legal { margin: 56px auto 0; max-width: 640px; padding-top: 22px; border-top: 1px solid #1c2323; color: #6b7474; font-size: 12px; line-height: 1.7; letter-spacing: .04em; }
