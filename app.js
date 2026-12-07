@@ -262,12 +262,32 @@
     const upd = get("updated");
     $("st-updated").textContent = upd ? "оновлено " + upd : "";
   }
-  const getCSV = (u) => fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(parseCSV);
+  // ?debug у адресі сайту — показати на сторінці, що саме відповіла таблиця
+  const DEBUG = /[?&]debug/.test(location.search);
+  const dbg = (msg) => {
+    if (!DEBUG) return;
+    let box = $("dbg");
+    if (!box) { box = document.createElement("pre"); box.id = "dbg";
+      box.style.cssText = "white-space:pre-wrap;text-align:left;font:12px/1.4 monospace;color:#9fe;background:#111;padding:12px;margin:20px auto;max-width:900px;border:1px solid #333";
+      $("stats").appendChild(box); }
+    box.textContent += msg + "\n\n";
+  };
+  const fetchText = (u) => fetch(u).then((r) => r.text().then((t) => {
+    dbg(`${u}\n→ HTTP ${r.status}, ${r.headers.get("content-type")}\n${t.slice(0, 400)}`);
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    if (/^\s*</.test(t)) throw new Error("таблиця повернула HTML, а не CSV");
+    return t;
+  }));
+  // Google сам кешує опубліковані таблиці; спершу пробуємо посилання як є, потім з міткою часу
+  const getCSV = (u) => fetchText(u)
+    .catch((e) => { dbg("спроба 1: " + e); return fetchText(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now()); })
+    .catch((e) => { dbg("спроба 2: " + e); throw e; })
+    .then(parseCSV);
 
   const statsP = getCSV(C.statsCsvUrl).then((rows) => {
     const map = {};
     rows.forEach((r) => { if (r.length >= 2) map[r[0].trim().toLowerCase()] = r[1].trim(); });
+    dbg("збір, прочитано: " + JSON.stringify(map));
     return map;
   });
   const teamsP = (C.teamsCsvUrl ? getCSV(C.teamsCsvUrl) : Promise.resolve([])).then((rows) => {
@@ -283,7 +303,8 @@
       const pct = iPct >= 0 && num(r[iPct]) != null ? num(r[iPct]) : goal ? (raised / goal) * 100 : null;
       team[name.replace("чугайстр", "чугайстер")] = { raised, goal, people: iP >= 0 ? num(r[iP]) : null, pct };
     });
-  }).catch(() => {}).then(() => { teamsReady = true; renderTeamState(); renderRank(); });
+    dbg("команди, заголовки: " + JSON.stringify(head) + "\nкоманди, прочитано: " + JSON.stringify(team));
+  }).catch((e) => dbg("команди: " + e)).then(() => { teamsReady = true; renderTeamState(); renderRank(); });
 
   function renderRank() {
     const ol = $("rank"); ol.innerHTML = "";
@@ -313,7 +334,7 @@
     if (!es.some((e) => e.isIntersecting) || statsShown) return;
     statsShown = true; io.disconnect();
     Promise.all([statsP, teamsP]).then(([map]) => { showStats(map); fillRank(); })
-      .catch(() => { $("st-updated").textContent = "статистика тимчасово недоступна"; fillRank(); });
+      .catch((e) => { dbg("збір: " + e); $("st-updated").textContent = "статистика тимчасово недоступна"; fillRank(); });
   }, { threshold: 0.2 });
   io.observe($("stats"));
 
