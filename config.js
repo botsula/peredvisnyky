@@ -6,18 +6,18 @@ window.SITE_CONFIG = {
 
   /* --- Google Форми ------------------------------------------------- */
   // Форма «Доєднатись до команди». Посилання з кнопки «Надіслати» → «Посилання» у Google Формі.
-  joinTeamFormUrl: "https://forms.gle/LGjVqAWQvb2Zg19K8",
+  joinTeamFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSenkjwRzXc3RhtYr3hTrU1686OQczWrbRyny20VGtZanBL5ag/viewform",
   // Форма «Відкрити свою команду».
-  newTeamFormUrl: "https://forms.gle/LGjVqAWQvb2Zg19K8",
+  newTeamFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSenkjwRzXc3RhtYr3hTrU1686OQczWrbRyny20VGtZanBL5ag/viewform",
   // Кнопка «Доєднатись» унизу сторінки (можна ту саму, що й joinTeamFormUrl).
-  joinFormUrl: "https://forms.gle/LGjVqAWQvb2Zg19K8",
+  joinFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSenkjwRzXc3RhtYr3hTrU1686OQczWrbRyny20VGtZanBL5ag/viewform",
 
   // Щоб у формі одразу був вибраний дух: номер поля «Дух / команда» у кожній формі.
   // Як дізнатись: у формі ⋮ → «Отримати попередньо заповнене посилання», впишіть будь-що
   // в поле, натисніть «Отримати посилання» — у ньому буде «entry.123456789=...».
   // Залиште "" — і форма відкриється без підстановки.
-  joinTeamFieldEntry:  "",
-  newTeamFieldEntry:  "",
+  joinTeamFieldEntry: "entry.273359482",
+  newTeamFieldEntry: "entry.273359482",
 
   /* --- Статистика ----------------------------------------------------- */
   // Google Таблиця → Файл → Поділитися → Опублікувати в інтернеті → аркуш → CSV.
