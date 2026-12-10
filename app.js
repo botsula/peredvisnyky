@@ -254,7 +254,6 @@
     const nTeams = num(get("teams"));
     countUp($("st-teams"), nTeams != null ? nTeams : teamsReady ? Object.keys(team).length : null);
     countUp($("st-people"), num(get("people")));
-    countUp($("st-donations"), num(get("donations")));
     const pct = raised != null && goal ? Math.min(100, (raised / goal) * 100) : 0;
     $("st-pct").textContent = (pct < 10 ? pct.toFixed(1) : Math.round(pct)) + "%";
     $("st-bar").setAttribute("aria-valuenow", Math.round(pct));
